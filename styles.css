@@ -213,20 +213,25 @@ em { font-style: normal; color: var(--yellow); }
   font: 500 clamp(14px, 1.1vw, 16px)/1 var(--f-body); box-shadow: 0 14px 30px rgba(60, 8, 5, .3);
 }
 .js .ipill { opacity: 0; transform: scale(.4); }
-.intro-more { padding: clamp(40px, 6vw, 90px) 0 clamp(110px, 13vw, 190px); }
-.intro__cols { max-width: 78ch; }
+.intro-more { position: relative; padding: clamp(36px, 4.5vw, 72px) 0 clamp(72px, 9vw, 128px); }
+.snow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+.intro-more > .wrap { position: relative; z-index: 1; }
 .hero__sub { margin-top: 14px; max-width: 52ch; font-size: 16px; line-height: 1.6; color: var(--ink-2); }
 .method { margin-top: clamp(56px, 7vw, 110px); }
 .method__title { font: 400 clamp(26px, 3vw, 44px)/1.1 var(--f-display); letter-spacing: -.02em; }
 .method__steps { list-style: none; padding: 0; margin: clamp(28px, 3.5vw, 52px) 0 0; display: grid; gap: 32px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); counter-reset: none; }
-.method__steps h3 { font: 400 20px/1.25 var(--f-display); margin-bottom: 10px; }
-.method__steps p { font-size: 16px; line-height: 1.6; color: var(--ink-2); }
+.js .method__steps > li { opacity: 0; transform: translateY(24px); }
+.method__steps h3 { font: 400 clamp(20px, 1.5vw, 24px)/1.25 var(--f-display); margin-bottom: 10px; }
+.method__steps p { font-size: clamp(16px, 1.15vw, 18px); line-height: 1.6; color: var(--ink-2); }
 .work__sub { margin-top: 16px; max-width: 62ch; font-size: 17px; line-height: 1.6; color: var(--ink-2); }
 .contact__text { margin-top: 18px; max-width: 60ch; font-size: 17px; line-height: 1.6; }
 .foot__note { margin-top: 6px; max-width: 48ch; opacity: .78; }
 .foot__right { text-align: right; }
 .sheet__details { margin-top: 12px; font-size: 14px; opacity: .85; }
-.intro__cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; color: var(--ink-2); font-size: 17px; }
+.intro__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 4vw, 72px); color: var(--ink-2);
+  font-size: clamp(19px, 1.45vw, 24px); line-height: 1.5; letter-spacing: -.005em; }
+.intro__cols p { max-width: 42ch; }
+@media (max-width: 760px) { .intro__cols { grid-template-columns: 1fr; gap: 24px; } .intro__cols p { max-width: none; } }
 
 /* ---------- Les écrans : deux rangées de tuiles ---------- */
 .screens { padding: clamp(90px, 9vw, 140px) 0; display: grid; gap: clamp(16px, 1.6vw, 24px); overflow: hidden; }

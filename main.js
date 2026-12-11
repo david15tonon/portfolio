@@ -1099,6 +1099,83 @@ function initPanels() {
 /* ---------------------------------------------------------
    CONTACT : pluie lente de tickets de caisse
    --------------------------------------------------------- */
+/* ---------------------------------------------------------
+   Flocons de Koch : le contour est construit par récursion
+   (chaque segment voit son tiers du milieu remplacé par deux
+   côtés d'un triangle équilatéral), puis simplement dessiné à
+   l'échelle. Trois profondeurs suffisent à les distinguer.
+   --------------------------------------------------------- */
+const kochCache = new Map();
+function kochPath(depth) {
+  if (kochCache.has(depth)) return kochCache.get(depth);
+  const c = Math.cos(Math.PI / 6);
+  let pts = [[0, -1], [c, 0.5], [-c, 0.5]];
+  for (let d = 0; d < depth; d++) {
+    const out = [];
+    for (let i = 0; i < pts.length; i++) {
+      const a = pts[i], b = pts[(i + 1) % pts.length];
+      const dx = (b[0] - a[0]) / 3, dy = (b[1] - a[1]) / 3;
+      const p1 = [a[0] + dx, a[1] + dy], p3 = [a[0] + 2 * dx, a[1] + 2 * dy];
+      const ang = Math.atan2(dy, dx) - Math.PI / 3, len = Math.hypot(dx, dy);
+      out.push(a, p1, [p1[0] + Math.cos(ang) * len, p1[1] + Math.sin(ang) * len], p3);
+    }
+    pts = out;
+  }
+  kochCache.set(depth, pts);
+  return pts;
+}
+
+class Snow {
+  constructor(cv) {
+    this.cv = cv; this.ctx = cv.getContext('2d'); this.visible = false;
+    this.resize();
+    const n = innerWidth < 760 ? 9 : 18;
+    this.items = Array.from({ length: n }, () => this.spawn(true));
+    new IntersectionObserver(([e]) => { this.visible = e.isIntersecting; }, { rootMargin: '120px' }).observe(cv);
+    addEventListener('resize', () => this.resize(), { passive: true });
+  }
+  resize() {
+    const dpr = Math.min(devicePixelRatio, 2), r = this.cv.getBoundingClientRect();
+    this.w = Math.max(1, r.width); this.h = Math.max(1, r.height);
+    this.cv.width = this.w * dpr; this.cv.height = this.h * dpr;
+    this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  spawn(init) {
+    return {
+      x: Math.random() * this.w,
+      y: init ? Math.random() * this.h : -60 - Math.random() * 160,
+      r: 7 + Math.random() * 20,            // rayon du flocon
+      vy: 11 + Math.random() * 22,          // chute, en px/s
+      rot: Math.random() * 6.28,
+      vr: (Math.random() - 0.5) * 0.5,
+      ph: Math.random() * 6.28,             // phase de la dérive latérale
+      sw: 14 + Math.random() * 20,          // amplitude de la dérive
+      a: 0.10 + Math.random() * 0.16,       // discret : le texte passe devant
+      d: 1 + Math.floor(Math.random() * 3), // profondeur de récursion
+    };
+  }
+  render(dt) {
+    if (!this.visible || RM) return;
+    const { ctx: x, w, h } = this;
+    x.clearRect(0, 0, w, h);
+    for (const f of this.items) {
+      f.y += f.vy * dt; f.rot += f.vr * dt; f.ph += dt * 0.6;
+      if (f.y - f.r > h + 40) Object.assign(f, this.spawn(false));
+      const px = f.x + Math.sin(f.ph) * f.sw;
+      const pts = kochPath(f.d);
+      x.save();
+      x.translate(px, f.y); x.rotate(f.rot); x.scale(f.r, f.r);
+      x.beginPath(); x.moveTo(pts[0][0], pts[0][1]);
+      for (let i = 1; i < pts.length; i++) x.lineTo(pts[i][0], pts[i][1]);
+      x.closePath();
+      x.fillStyle = `rgba(250,250,250,${(f.a * 0.35).toFixed(3)})`; x.fill();
+      x.lineWidth = 1.1 / f.r; x.lineJoin = 'round';
+      x.strokeStyle = `rgba(250,250,250,${f.a.toFixed(3)})`; x.stroke();
+      x.restore();
+    }
+  }
+}
+
 class Rain {
   constructor(cv) {
     this.cv = cv; this.ctx = cv.getContext('2d'); this.visible = false;
@@ -1396,6 +1473,7 @@ function initLinks() {
    Démarrage : le chargeur devient la page
    --------------------------------------------------------- */
 let ribbon = null, work = null, rain = null, intro = null, strips = null;
+let snow = null;
 const safe = (name, fn) => { try { return fn(); } catch (err) { console.warn(`[dt] ${name}`, err); return null; } };
 
 async function boot() {
@@ -1409,6 +1487,7 @@ async function boot() {
   stage = safe('stage', () => new Stage());
   work = safe('work', () => new WorkIndex());
   rain = safe('rain', () => { const cv = $('#rain'); return cv ? new Rain(cv) : null; });
+  snow = safe('snow', () => { const cv = $('#snow'); return cv ? new Snow(cv) : null; });
   safe('receipt', initReceipt); safe('panels', initPanels);
   intro = safe('intro', () => new IntroHighlight());
   strips = safe('strips', () => new Strips());
@@ -1423,6 +1502,7 @@ async function boot() {
     ribbon && safe('ribbon.update', () => ribbon.update());
     stage && safe('stage.render', () => stage.render(dt));
     rain && safe('rain.render', () => rain.render(dt));
+    snow && safe('snow.render', () => snow.render(dt));
   });
 
   // Ruban WebGL : construit en parallèle du chargement

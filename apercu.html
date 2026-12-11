@@ -227,20 +227,25 @@ em { font-style: normal; color: var(--yellow); }
   font: 500 clamp(14px, 1.1vw, 16px)/1 var(--f-body); box-shadow: 0 14px 30px rgba(60, 8, 5, .3);
 }
 .js .ipill { opacity: 0; transform: scale(.4); }
-.intro-more { padding: clamp(40px, 6vw, 90px) 0 clamp(110px, 13vw, 190px); }
-.intro__cols { max-width: 78ch; }
+.intro-more { position: relative; padding: clamp(36px, 4.5vw, 72px) 0 clamp(72px, 9vw, 128px); }
+.snow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+.intro-more > .wrap { position: relative; z-index: 1; }
 .hero__sub { margin-top: 14px; max-width: 52ch; font-size: 16px; line-height: 1.6; color: var(--ink-2); }
 .method { margin-top: clamp(56px, 7vw, 110px); }
 .method__title { font: 400 clamp(26px, 3vw, 44px)/1.1 var(--f-display); letter-spacing: -.02em; }
 .method__steps { list-style: none; padding: 0; margin: clamp(28px, 3.5vw, 52px) 0 0; display: grid; gap: 32px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); counter-reset: none; }
-.method__steps h3 { font: 400 20px/1.25 var(--f-display); margin-bottom: 10px; }
-.method__steps p { font-size: 16px; line-height: 1.6; color: var(--ink-2); }
+.js .method__steps > li { opacity: 0; transform: translateY(24px); }
+.method__steps h3 { font: 400 clamp(20px, 1.5vw, 24px)/1.25 var(--f-display); margin-bottom: 10px; }
+.method__steps p { font-size: clamp(16px, 1.15vw, 18px); line-height: 1.6; color: var(--ink-2); }
 .work__sub { margin-top: 16px; max-width: 62ch; font-size: 17px; line-height: 1.6; color: var(--ink-2); }
 .contact__text { margin-top: 18px; max-width: 60ch; font-size: 17px; line-height: 1.6; }
 .foot__note { margin-top: 6px; max-width: 48ch; opacity: .78; }
 .foot__right { text-align: right; }
 .sheet__details { margin-top: 12px; font-size: 14px; opacity: .85; }
-.intro__cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; color: var(--ink-2); font-size: 17px; }
+.intro__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 4vw, 72px); color: var(--ink-2);
+  font-size: clamp(19px, 1.45vw, 24px); line-height: 1.5; letter-spacing: -.005em; }
+.intro__cols p { max-width: 42ch; }
+@media (max-width: 760px) { .intro__cols { grid-template-columns: 1fr; gap: 24px; } .intro__cols p { max-width: none; } }
 
 /* ---------- Les écrans : deux rangées de tuiles ---------- */
 .screens { padding: clamp(90px, 9vw, 140px) 0; display: grid; gap: clamp(16px, 1.6vw, 24px); overflow: hidden; }
@@ -1539,6 +1544,83 @@ function initPanels() {
 /* ---------------------------------------------------------
    CONTACT : pluie lente de tickets de caisse
    --------------------------------------------------------- */
+/* ---------------------------------------------------------
+   Flocons de Koch : le contour est construit par récursion
+   (chaque segment voit son tiers du milieu remplacé par deux
+   côtés d'un triangle équilatéral), puis simplement dessiné à
+   l'échelle. Trois profondeurs suffisent à les distinguer.
+   --------------------------------------------------------- */
+const kochCache = new Map();
+function kochPath(depth) {
+  if (kochCache.has(depth)) return kochCache.get(depth);
+  const c = Math.cos(Math.PI / 6);
+  let pts = [[0, -1], [c, 0.5], [-c, 0.5]];
+  for (let d = 0; d < depth; d++) {
+    const out = [];
+    for (let i = 0; i < pts.length; i++) {
+      const a = pts[i], b = pts[(i + 1) % pts.length];
+      const dx = (b[0] - a[0]) / 3, dy = (b[1] - a[1]) / 3;
+      const p1 = [a[0] + dx, a[1] + dy], p3 = [a[0] + 2 * dx, a[1] + 2 * dy];
+      const ang = Math.atan2(dy, dx) - Math.PI / 3, len = Math.hypot(dx, dy);
+      out.push(a, p1, [p1[0] + Math.cos(ang) * len, p1[1] + Math.sin(ang) * len], p3);
+    }
+    pts = out;
+  }
+  kochCache.set(depth, pts);
+  return pts;
+}
+
+class Snow {
+  constructor(cv) {
+    this.cv = cv; this.ctx = cv.getContext('2d'); this.visible = false;
+    this.resize();
+    const n = innerWidth < 760 ? 9 : 18;
+    this.items = Array.from({ length: n }, () => this.spawn(true));
+    new IntersectionObserver(([e]) => { this.visible = e.isIntersecting; }, { rootMargin: '120px' }).observe(cv);
+    addEventListener('resize', () => this.resize(), { passive: true });
+  }
+  resize() {
+    const dpr = Math.min(devicePixelRatio, 2), r = this.cv.getBoundingClientRect();
+    this.w = Math.max(1, r.width); this.h = Math.max(1, r.height);
+    this.cv.width = this.w * dpr; this.cv.height = this.h * dpr;
+    this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  spawn(init) {
+    return {
+      x: Math.random() * this.w,
+      y: init ? Math.random() * this.h : -60 - Math.random() * 160,
+      r: 7 + Math.random() * 20,            // rayon du flocon
+      vy: 11 + Math.random() * 22,          // chute, en px/s
+      rot: Math.random() * 6.28,
+      vr: (Math.random() - 0.5) * 0.5,
+      ph: Math.random() * 6.28,             // phase de la dérive latérale
+      sw: 14 + Math.random() * 20,          // amplitude de la dérive
+      a: 0.10 + Math.random() * 0.16,       // discret : le texte passe devant
+      d: 1 + Math.floor(Math.random() * 3), // profondeur de récursion
+    };
+  }
+  render(dt) {
+    if (!this.visible || RM) return;
+    const { ctx: x, w, h } = this;
+    x.clearRect(0, 0, w, h);
+    for (const f of this.items) {
+      f.y += f.vy * dt; f.rot += f.vr * dt; f.ph += dt * 0.6;
+      if (f.y - f.r > h + 40) Object.assign(f, this.spawn(false));
+      const px = f.x + Math.sin(f.ph) * f.sw;
+      const pts = kochPath(f.d);
+      x.save();
+      x.translate(px, f.y); x.rotate(f.rot); x.scale(f.r, f.r);
+      x.beginPath(); x.moveTo(pts[0][0], pts[0][1]);
+      for (let i = 1; i < pts.length; i++) x.lineTo(pts[i][0], pts[i][1]);
+      x.closePath();
+      x.fillStyle = `rgba(250,250,250,${(f.a * 0.35).toFixed(3)})`; x.fill();
+      x.lineWidth = 1.1 / f.r; x.lineJoin = 'round';
+      x.strokeStyle = `rgba(250,250,250,${f.a.toFixed(3)})`; x.stroke();
+      x.restore();
+    }
+  }
+}
+
 class Rain {
   constructor(cv) {
     this.cv = cv; this.ctx = cv.getContext('2d'); this.visible = false;
@@ -1836,6 +1918,7 @@ function initLinks() {
    Démarrage : le chargeur devient la page
    --------------------------------------------------------- */
 let ribbon = null, work = null, rain = null, intro = null, strips = null;
+let snow = null;
 const safe = (name, fn) => { try { return fn(); } catch (err) { console.warn(`[dt] ${name}`, err); return null; } };
 
 async function boot() {
@@ -1849,6 +1932,7 @@ async function boot() {
   stage = safe('stage', () => new Stage());
   work = safe('work', () => new WorkIndex());
   rain = safe('rain', () => { const cv = $('#rain'); return cv ? new Rain(cv) : null; });
+  snow = safe('snow', () => { const cv = $('#snow'); return cv ? new Snow(cv) : null; });
   safe('receipt', initReceipt); safe('panels', initPanels);
   intro = safe('intro', () => new IntroHighlight());
   strips = safe('strips', () => new Strips());
@@ -1863,6 +1947,7 @@ async function boot() {
     ribbon && safe('ribbon.update', () => ribbon.update());
     stage && safe('stage.render', () => stage.render(dt));
     rain && safe('rain.render', () => rain.render(dt));
+    snow && safe('snow.render', () => snow.render(dt));
   });
 
   // Ruban WebGL : construit en parallèle du chargement
@@ -1990,13 +2075,14 @@ boot();
     </section>
 
     <section class="intro-more" aria-label="Ma vision du travail">
+      <canvas class="snow" id="snow" aria-hidden="true"></canvas>
       <div class="wrap intro__cols">
-        <p>Pour moi, un projet ne s'arrête pas lorsqu'un modèle fonctionne ou qu'une fonctionnalité est terminée. Il devient intéressant lorsqu'il répond à un besoin concret, qu'une personne peut l'utiliser et qu'il tient ses promesses dans des conditions réelles.</p>
-        <p>Je m'intéresse particulièrement aux produits qui rendent la technologie plus accessible : des outils pour les entrepreneurs, des expériences d'apprentissage plus engageantes et des applications capables de fonctionner avec des ressources adaptées à leur environnement.</p>
+        <p data-words>Pour moi, un projet ne s'arrête pas lorsqu'un modèle fonctionne ou qu'une fonctionnalité est terminée. Il devient intéressant lorsqu'il répond à un besoin concret, qu'une personne peut l'utiliser et qu'il tient ses promesses dans des conditions réelles.</p>
+        <p data-words>Je m'intéresse particulièrement aux produits qui rendent la technologie plus accessible : des outils pour les entrepreneurs, des expériences d'apprentissage plus engageantes et des applications capables de fonctionner avec des ressources adaptées à leur environnement.</p>
       </div>
       <div class="wrap method">
         <h2 class="method__title" data-lines>Ma façon de travailler</h2>
-        <ol class="method__steps">
+        <ol class="method__steps" data-stagger>
           <li><h3>Partir du problème</h3><p>Je cherche d'abord à comprendre les personnes concernées, leurs contraintes et ce qu'elles essaient réellement d'accomplir. La technologie vient ensuite.</p></li>
           <li><h3>Concevoir la solution</h3><p>Je réfléchis à l'expérience, à l'architecture et aux choix techniques nécessaires pour construire une solution cohérente, sans complexité inutile.</p></li>
           <li><h3>Aller jusqu'au produit</h3><p>Je développe, teste et déploie. Mon objectif est de transformer une idée en une solution concrète, accessible et suffisamment solide pour être utilisée.</p></li>
