@@ -1,0 +1,9 @@
+.vercel
+.env*
+node_modules
+# sauvegardes et scripts de migration à usage unique
+*.orig
+*.pre-deck
+traduire.py
+traduire_projets.py
+contenu.py

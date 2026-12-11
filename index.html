@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>David Tonon — AI Engineer &amp; Software Engineer</title>
+  <meta name="description" content="David Tonon est ingénieur en intelligence artificielle et développeur logiciel basé à Cotonou, au Bénin. Il conçoit et développe des produits numériques, des applications intégrant l'IA et des outils logiciels de bout en bout.">
+  <meta name="theme-color" content="#861D17">
+  <meta property="og:title" content="David Tonon — AI Engineer &amp; Software Engineer">
+  <meta property="og:description" content="I turn ideas into useful products. AI engineering, software development and product building from Cotonou, Benin.">
+  <meta property="og:type" content="website">
+  <link rel="preload" href="assets/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%23861D17'/%3E%3Crect x='4' y='4' width='8' height='8' fill='%23FDE417'/%3E%3C/svg%3E">
+  <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }</script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script type="module" src="main.js"></script>
+</head>
+<body class="is-loading">
+  <a class="skip" href="#work">Aller aux projets</a>
+
+  <!-- Chargement : trois traits jaunes qui se remplissent, puis le trait du milieu s'ouvre sur la page -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__dashes"><i></i><i></i><i></i></div>
+  </div>
+
+  <header class="nav" id="nav">
+    <a class="nav__name roll" href="#top">David Tonon</a>
+    <nav class="nav__links" aria-label="Principale">
+      <a class="roll" href="#work">Projets</a>
+      <a class="roll" href="#about">À propos</a>
+      <a class="roll" href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- ================= HERO : le nom, puis le ruban des projets (du plus récent au plus ancien) ================= -->
+    <section class="hero" id="hero" aria-labelledby="heroName">
+      <h1 class="hero__name" id="heroName"><span class="sr-only">David Tonon</span><span class="hero__chars" aria-hidden="true">David Tonon</span></h1>
+      <div class="hero__row">
+        <div class="hero__text">
+          <p class="hero__lead" data-manual>Je transforme des idées en produits que les gens peuvent réellement utiliser.</p>
+          <p class="hero__sub">Ingénieur IA et développeur logiciel basé à Cotonou. Je conçois des produits intelligents et développe les systèmes qui les font fonctionner, de la première idée à leur mise en ligne.</p>
+        </div>
+        <div class="hero__side">
+          <p class="hero__links mono"><a class="roll" href="https://github.com/david15tonon">GitHub</a> <a class="roll" href="https://www.linkedin.com/in/david-tonon-1ab4521b6/">LinkedIn</a> <a class="roll" href="mailto:david15tonon@gmail.com">Email</a></p>
+          <a class="pill pill--yellow" href="#work" data-arrow>Voir mes projets</a>
+        </div>
+      </div>
+      <!-- Le ruban WebGL. Sans WebGL, ces cartes HTML restent visibles et défilent à l'horizontale. -->
+      <div class="ribbon" id="ribbon" aria-label="Projets">
+        <div class="ribbon__track">
+          <a class="rcard" href="https://github.com/david15tonon/tastecode" data-id="tastecode"><img src="assets/frames/tastecode-1.jpg" alt="" loading="lazy"><span class="rcard__band"><b>TasteCode</b><span class="mono">Contribution open source · Linux · 2026</span></span></a>
+          <a class="rcard" href="https://iconvex.vercel.app" data-id="iconvex"><img src="assets/frames/iconvex-1.jpg" alt="" loading="lazy"><span class="rcard__band"><b>IConveX</b><span class="mono">Outil BIM · Développement web · 2026</span></span></a>
+          <a class="rcard" href="https://tv-cli.vercel.app" data-id="tv"><img src="assets/frames/tv-1.jpg" alt="" loading="lazy"><span class="rcard__band"><b>tv</b><span class="mono">Outil développeur · CLI · 2026</span></span></a>
+          <a class="rcard" href="https://multichat-app.vercel.app" data-id="multichat"><img src="assets/frames/multichat-1.jpg" alt="" loading="lazy"><span class="rcard__band"><b>MultiChat</b><span class="mono">Application IA · Traduction multilingue · 2026</span></span></a>
+          <a class="rcard" href="https://mind-care-seven.vercel.app" data-id="mindcare"><img src="assets/frames/mindcare-1.jpg" alt="" loading="lazy"><span class="rcard__band"><b>MindCare</b><span class="mono">Application IA · Bien-être numérique · 2025</span></span></a>
+          <a class="rcard" href="https://sulufy-beta.vercel.app" data-id="sulufy"><img src="assets/frames/sulufy-1.jpg" alt="" loading="lazy"><span class="rcard__band"><b>Sulufy</b><span class="mono">EdTech · Intelligence artificielle · 2025–2026</span></span></a>
+          <a class="rcard" href="https://adshub-pi.vercel.app" data-id="adshub"><img src="assets/frames/adshub-1.jpg" alt="" loading="lazy"><span class="rcard__band"><b>AdsHub</b><span class="mono">Application IA · Création publicitaire · 2026</span></span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= INTRO (épinglée) : la phrase s'allume lettre par lettre au défilement,
+         trois pastilles surgissent aux deux tiers ================= -->
+    <section class="intro" id="intro" aria-labelledby="introTitle">
+      <div class="intro__pin">
+        <div class="wrap intro__stage">
+          <h2 class="intro__big" id="introTitle">Je construis des produits qui vont au-delà de la démonstration.</h2>
+          <span class="ipill" data-tilt="-6">Des outils pensés pour les réalités locales.</span>
+          <span class="ipill" data-tilt="5">Des expériences numériques qui facilitent l'apprentissage.</span>
+          <span class="ipill" data-tilt="-4">Des solutions d'IA conçues avec attention à la confidentialité et aux coûts.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="intro-more" aria-label="Ma vision du travail">
+      <div class="wrap intro__cols">
+        <p>Pour moi, un projet ne s'arrête pas lorsqu'un modèle fonctionne ou qu'une fonctionnalité est terminée. Il devient intéressant lorsqu'il répond à un besoin concret, qu'une personne peut l'utiliser et qu'il tient ses promesses dans des conditions réelles.</p>
+        <p>Je m'intéresse particulièrement aux produits qui rendent la technologie plus accessible : des outils pour les entrepreneurs, des expériences d'apprentissage plus engageantes et des applications capables de fonctionner avec des ressources adaptées à leur environnement.</p>
+      </div>
+      <div class="wrap method">
+        <h2 class="method__title" data-lines>Ma façon de travailler</h2>
+        <ol class="method__steps">
+          <li><h3>Partir du problème</h3><p>Je cherche d'abord à comprendre les personnes concernées, leurs contraintes et ce qu'elles essaient réellement d'accomplir. La technologie vient ensuite.</p></li>
+          <li><h3>Concevoir la solution</h3><p>Je réfléchis à l'expérience, à l'architecture et aux choix techniques nécessaires pour construire une solution cohérente, sans complexité inutile.</p></li>
+          <li><h3>Aller jusqu'au produit</h3><p>Je développe, teste et déploie. Mon objectif est de transformer une idée en une solution concrète, accessible et suffisamment solide pour être utilisée.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= LES ÉCRANS : deux rangées de tuiles qui suivent le sens et la vitesse du défilement ================= -->
+    <section class="screens panel panel--yellow" id="screens" aria-label="Écrans pris sur les adresses en ligne">
+      <div class="strip" data-dir="-1">
+        <div class="strip__track">
+            <a class="tile" href="https://github.com/david15tonon/tastecode" data-id="tastecode" data-n="1" aria-label="TasteCode, écran 1"><span class="tile__clip"><img src="assets/frames/tastecode-1.jpg" alt="" loading="lazy" width="768" height="480"></span></a>
+            <a class="tile" href="https://github.com/david15tonon/tastecode" data-id="tastecode" data-n="2" aria-label="TasteCode, écran 2"><span class="tile__clip"><img src="assets/frames/tastecode-2.jpg" alt="" loading="lazy" width="768" height="480"></span></a>
+            <a class="tile" href="https://github.com/david15tonon/tastecode" data-id="tastecode" data-n="3" aria-label="TasteCode, écran 3"><span class="tile__clip"><img src="assets/frames/tastecode-3.jpg" alt="" loading="lazy" width="768" height="480"></span></a>
+            <a class="tile" href="https://github.com/david15tonon/tastecode" data-id="tastecode" data-n="4" aria-label="TasteCode, écran 4"><span class="tile__clip"><img src="assets/frames/tastecode-4.jpg" alt="" loading="lazy" width="768" height="480"></span></a>
+            <a class="tile" href="https://iconvex.vercel.app" data-id="iconvex" data-n="1" aria-label="IConveX, écran 1"><span class="tile__clip"><img src="assets/frames/iconvex-1.jpg" alt="" loading="lazy" width="768" height="480"></span></a>
+            <a class="tile" href="https://iconvex.vercel.app" data-id="iconvex" data-n="2" aria-label="IConveX, écran 2"><span class="tile__clip"><img src="assets/frames/iconvex-2.jpg" alt="" loading="lazy" width="768" height="480"></span></a>
+            <a class="tile" href="https://iconvex.vercel.app" data-id="iconvex" data-n="3" aria-label="IConveX, écran 3"><span class="tile__clip"><img src="assets/frames/iconvex-3.jpg" alt="" loading="lazy" width="768" height="480"></span></a>
+            <a class="tile" href="https://tv-cli.vercel.app" data-id="tv" data-n="1" aria-label="tv, écran 1"><span class="tile__clip"><img src="assets/frames/tv-1.jpg" alt="" loading="lazy" width="768" height="480"></span></a>
+            <a class="tile" href="https://tv-cli.vercel.app" data-id="tv" data-n="2" aria-label="tv, écran 2"><span class="tile__clip"><img src="assets/frames/tv-2.jpg" alt="" loading="lazy" width="768" height="480"></span></a>
+            <a class="tile" href="https://tv-cli.vercel.app" data-id="tv" data-n="3" aria-label="tv, écran 3"><span class="tile__clip"><img src="assets/frames/tv-3.jpg" alt="" loading="lazy" width="768" height="480"></span></a>
+            <a class="tile" href="https://tv-cli.vercel.app" data-id="tv" data-n="4" aria-label="tv, écran 4"><span class="tile__clip"><img src="assets/frames/tv-4.jpg" alt="" loading="lazy" width="768" height="480"></span></a>
+            <a class="tile" href="https://multichat-app.vercel.app" data-id="multichat" data-n="1" aria-label="MultiChat, écran 1"><span class="tile__clip"><img src="assets/frames/multichat-1.jpg" alt="" loading="lazy" width="768" height="480"></span></a>
+            <a class="tile" href="https://multichat-app.vercel.app" data-id="multichat" data-n="2" aria-label="MultiChat, écran 2"><span class="tile__clip"><img src="assets/frames/multichat-2.jpg" alt="" loading="lazy" width="768" height="480"></span></a>
+        </div>
+      </div>
+      <div class="strip" data-dir="1">
+        <div class="strip__track">
+            <a class="tile" href="https://multichat-app.vercel.app" data-id="multichat" data-n="3" aria-label="MultiChat, écran 3"><span class="tile__clip"><img src="assets/frames/multichat-3.jpg" alt="" loading="lazy" width="768" height="480"></span></a>
+            <a class="tile" href="https://multichat-app.vercel.app" data-id="multichat" data-n="4" aria-label="MultiChat, écran 4"><span class="tile__clip"><img src="assets/frames/multichat-4.jpg" alt="" loading="lazy" width="768" height="480"></span></a>
+            <a class="tile" href="https://mind-care-seven.vercel.app" data-id="mindcare" data-n="1" aria-label="MindCare, écran 1"><span class="tile__clip"><img src="assets/frames/mindcare-1.jpg" alt="" loading="lazy" width="768" height="480"></span></a>
+            <a class="tile" href="https://mind-care-seven.vercel.app" data-id="mindcare" data-n="2" aria-label="MindCare, écran 2"><span class="tile__clip"><img src="assets/frames/mindcare-2.jpg" alt="" loading="lazy" width="768" height="480"></span></a>
+            <a class="tile" href="https://mind-care-seven.vercel.app" data-id="mindcare" data-n="3" aria-label="MindCare, écran 3"><span class="tile__clip"><img src="assets/frames/mindcare-3.jpg" alt="" loading="lazy" width="768" height="480"></span></a>
+            <a class="tile" href="https://sulufy-beta.vercel.app" data-id="sulufy" data-n="1" aria-label="Sulufy, écran 1"><span class="tile__clip"><img src="assets/frames/sulufy-1.jpg" alt="" loading="lazy" width="768" height="480"></span></a>
+            <a class="tile" href="https://sulufy-beta.vercel.app" data-id="sulufy" data-n="2" aria-label="Sulufy, écran 2"><span class="tile__clip"><img src="assets/frames/sulufy-2.jpg" alt="" loading="lazy" width="768" height="480"></span></a>
+            <a class="tile" href="https://sulufy-beta.vercel.app" data-id="sulufy" data-n="3" aria-label="Sulufy, écran 3"><span class="tile__clip"><img src="assets/frames/sulufy-3.jpg" alt="" loading="lazy" width="768" height="480"></span></a>
+            <a class="tile" href="https://sulufy-beta.vercel.app" data-id="sulufy" data-n="4" aria-label="Sulufy, écran 4"><span class="tile__clip"><img src="assets/frames/sulufy-4.jpg" alt="" loading="lazy" width="768" height="480"></span></a>
+            <a class="tile" href="https://adshub-pi.vercel.app" data-id="adshub" data-n="1" aria-label="AdsHub, écran 1"><span class="tile__clip"><img src="assets/frames/adshub-1.jpg" alt="" loading="lazy" width="768" height="480"></span></a>
+            <a class="tile" href="https://adshub-pi.vercel.app" data-id="adshub" data-n="2" aria-label="AdsHub, écran 2"><span class="tile__clip"><img src="assets/frames/adshub-2.jpg" alt="" loading="lazy" width="768" height="480"></span></a>
+            <a class="tile" href="https://adshub-pi.vercel.app" data-id="adshub" data-n="3" aria-label="AdsHub, écran 3"><span class="tile__clip"><img src="assets/frames/adshub-3.jpg" alt="" loading="lazy" width="768" height="480"></span></a>
+            <a class="tile" href="https://adshub-pi.vercel.app" data-id="adshub" data-n="4" aria-label="AdsHub, écran 4"><span class="tile__clip"><img src="assets/frames/adshub-4.jpg" alt="" loading="lazy" width="768" height="480"></span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= LE TRAVAIL : index + vignette (du plus récent au plus ancien) ================= -->
+    <section class="work section panel panel--red" id="work" aria-labelledby="workTitle">
+      <div class="vignette" id="vignette" aria-hidden="true">
+        <div class="vignette__card"><img class="vignette__a" alt=""><img class="vignette__b" alt=""><span class="vignette__wash"></span></div>
+      </div>
+      <header class="work__head wrap">
+        <h2 id="workTitle" class="work__title" data-lines>Le travail</h2>
+        <p class="work__sub">Des produits, des expérimentations et des contributions construits autour de problèmes concrets.</p>
+      </header>
+      <ol class="index wrap" id="index">
+        <li><a href="https://github.com/david15tonon/tastecode" data-id="tastecode"><span class="index__name">TasteCode</span><span class="index__meta mono">Contribution open source · Linux<b>2026</b></span></a></li>
+        <li><a href="https://iconvex.vercel.app" data-id="iconvex"><span class="index__name">IConveX</span><span class="index__meta mono">Outil BIM · Développement web<b>2026</b></span></a></li>
+        <li><a href="https://tv-cli.vercel.app" data-id="tv"><span class="index__name">tv</span><span class="index__meta mono">Outil développeur · CLI<b>2026</b></span></a></li>
+        <li><a href="https://multichat-app.vercel.app" data-id="multichat"><span class="index__name">MultiChat</span><span class="index__meta mono">Application IA · Traduction multilingue<b>2026</b></span></a></li>
+        <li><a href="https://mind-care-seven.vercel.app" data-id="mindcare"><span class="index__name">MindCare</span><span class="index__meta mono">Application IA · Bien-être numérique<b>2025</b></span></a></li>
+        <li><a href="https://sulufy-beta.vercel.app" data-id="sulufy"><span class="index__name">Sulufy</span><span class="index__meta mono">EdTech · Intelligence artificielle<b>2025–2026</b></span></a></li>
+        <li><a href="https://adshub-pi.vercel.app" data-id="adshub"><span class="index__name">AdsHub</span><span class="index__meta mono">Application IA · Création publicitaire<b>2026</b></span></a></li>
+      </ol>
+    </section>
+
+    <!-- ================= LE REÇU : défilement épinglé, le reçu sort de l'imprimante ================= -->
+    <section class="receipt" id="receipt" aria-labelledby="receiptTitle">
+      <div class="receipt__pin">
+        <div class="wrap receipt__grid">
+          <div class="receipt__text">
+            <h2 id="receiptTitle" data-lines>Du travail concret. <em>Des résultats vérifiables.</em></h2>
+          </div>
+          <div class="printer">
+            <div class="printer__slot" aria-hidden="true"></div>
+            <div class="printer__feed">
+              <div class="rcpt" id="rcpt">
+                <p class="rcpt__head">DAVID TONON<br>AI ENGINEER &amp; SOFTWARE ENGINEER<br>COTONOU, BÉNIN · 2026</p>
+                <ul class="rcpt__list">
+                  <li><span class="rcpt__n" data-num="7">7</span><span>projets présentés, entre produits développés et contributions open source</span></li>
+                  <li><span class="rcpt__n" data-num="6">6</span><span>applications accessibles en ligne</span></li>
+                  <li><span class="rcpt__n" data-num="18">18</span><span>étoiles GitHub obtenues par MultiChat</span></li>
+                  <li><span class="rcpt__n" data-num="143">143</span><span>lignes de Bash dans tv, sans dépendance externe</span></li>
+                  <li><span class="rcpt__n" data-num="9">9</span><span>langues prises en charge par MultiChat</span></li>
+                  <li><span class="rcpt__n" data-num="3">3</span><span>formats publicitaires générés par AdsHub à partir d'une seule opération</span></li>
+                </ul>
+                <p class="rcpt__foot">Chaque projet raconte une démarche : comprendre un problème, construire une solution et la rendre accessible.</p>
+                <svg class="rcpt__bars" id="rcptBars" viewBox="0 0 300 48" preserveAspectRatio="none" aria-hidden="true"></svg>
+                <p class="rcpt__foot rcpt__foot--small">david15tonon@gmail.com</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= À PROPOS ================= -->
+    <section class="about section" id="about" aria-labelledby="aboutTitle">
+      <div class="wrap grid">
+        <dl class="facts mono">
+          <div><dt>Basé à</dt><dd>Cotonou, Bénin</dd></div>
+          <div><dt>Domaine</dt><dd>Intelligence artificielle et développement logiciel</dd></div>
+          <div><dt>Formation</dt><dd>Informatique, spécialité intelligence artificielle</dd></div>
+          <div><dt>Contact</dt><dd><a class="wave" href="mailto:david15tonon@gmail.com">david15tonon@gmail.com</a></dd></div>
+        </dl>
+        <div class="about__text">
+          <h2 id="aboutTitle" class="about__big" data-lines>Construire des logiciels utiles, bien pensés et <em>faits pour durer.</em></h2>
+          <p>J'aime comprendre comment les choses fonctionnent, explorer de nouvelles idées et transformer des problèmes en solutions concrètes.</p>
+          <p>Cette curiosité m'a progressivement conduit vers le développement logiciel et l'intelligence artificielle. Aujourd'hui, je m'intéresse autant à la conception d'un produit qu'à ce qui le rend possible : son architecture, ses données, ses modèles et les décisions qui influencent son fonctionnement.</p>
+          <p>Je ne considère pas la technologie comme une fin en soi. Un bon produit doit être compréhensible, fiable, accessible et adapté aux personnes qui l'utilisent.</p>
+          <p>J'aime particulièrement travailler à la rencontre de l'intelligence artificielle, du développement logiciel et de l'expérience utilisateur. C'est dans cet espace que je cherche à concevoir des solutions utiles, avec une attention particulière aux contraintes réelles de leur environnement.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PARCOURS ================= -->
+    <section class="where section panel panel--red" aria-labelledby="whereTitle">
+      <div class="wrap">
+        <h2 id="whereTitle" class="where__title" data-lines>Mon parcours</h2>
+        <div class="where__groups">
+          <div class="group">
+            <h3>Entreprises</h3>
+            <ul class="jobs">
+              <li><b>7Elite Group</b><span>Ingénieur IA</span><time class="mono">2026–aujourd'hui</time></li>
+              <li><b>Dreamxr</b><span>Stagiaire ingénieur IA</span><time class="mono">2026</time></li>
+              <li><b>Afrodigital</b><span>Stagiaire ingénieur logiciel</span><time class="mono">2025</time></li>
+              <li><b>Tekbot Robotics</b><span>Stagiaire ingénieur Python</span><time class="mono">2024</time></li>
+              <li><b>Alitcha Technologies</b><span>Stagiaire full-stack</span><time class="mono">2024</time></li>
+              <li><b>Elife Global</b><span>Indépendant</span><time class="mono">2020–2022</time></li>
+            </ul>
+          </div>
+          <div class="group">
+            <h3>Engagement associatif</h3>
+            <ul class="jobs">
+              <li><b>Sirius Space Association</b><span>Membre de l'équipe fondatrice. Contribution à la rédaction du programme national béninois des sciences et technologies spatiales.</span><time class="mono">2021–aujourd'hui</time></li>
+            </ul>
+            <h3>Formation</h3>
+            <ul class="jobs">
+              <li><b>Institut de Formation et de Recherche en Informatique — Université d'Abomey-Calavi</b><span>Licence en informatique, spécialité intelligence artificielle.</span><time class="mono">2022–aujourd'hui</time></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT (jaune) + le nom qui s'étire en bas de page ================= -->
+    <section class="contact panel panel--yellow" id="contact" aria-labelledby="contactTitle">
+      <canvas class="contact__rain" id="rain" aria-hidden="true"></canvas>
+      <div class="wrap contact__inner">
+        <h2 id="contactTitle" class="contact__title" data-lines>Vous avez une idée à transformer en produit&nbsp;?</h2>
+        <p class="contact__text">Que vous souhaitiez développer une application, intégrer l'intelligence artificielle à un produit existant ou explorer une nouvelle solution logicielle, je serais intéressé d'en discuter avec vous.</p>
+        <a class="contact__mail" href="mailto:david15tonon@gmail.com"><span class="contact__mail-label">Écrivez-moi</span><span class="contact__mail-addr wave">david15tonon@gmail.com</span></a>
+        <div class="contact__row">
+          <a class="pill pill--deep" href="mailto:david15tonon@gmail.com" data-arrow>Parlons de votre projet</a>
+          <a class="pill pill--line" href="https://www.linkedin.com/in/david-tonon-1ab4521b6/" data-arrow>LinkedIn</a>
+          <a class="pill pill--line" href="https://github.com/david15tonon" data-arrow>GitHub</a>
+          <p class="contact__where">Cotonou, Bénin (GMT+1)</p>
+        </div>
+      </div>
+      <footer class="foot wrap">
+        <div>
+          <p>David Tonon — AI Engineer &amp; Software Engineer</p>
+          <p class="foot__note">Je construis des produits, j'explore des idées et je contribue à rendre la technologie plus utile.</p>
+        </div>
+        <div class="foot__right">
+          <p>Cotonou, Bénin</p>
+          <p class="foot__note">© 2026 David Tonon. Tous droits réservés.</p>
+        </div>
+      </footer>
+      <p class="bigname" aria-hidden="true"><span id="bigname">David Tonon</span></p>
+    </section>
+  </main>
+
+  <!-- ================= PAGE PROJET : la carte, la tuile ou la vignette devient cette page ================= -->
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+    <button class="round round--sheet sheet__close" type="button" data-close-sheet data-cross aria-label="Fermer le projet"></button>
+    <div class="sheet__scroll" data-lenis-prevent>
+      <header class="sheet__head">
+        <h2 class="sheet__title" id="sheetTitle" data-manual></h2>
+        <p class="sheet__kind" id="sheetKind"></p>
+      </header>
+      <div class="sheet__grid">
+        <div class="sheet__viewer">
+          <figure class="stage" id="stage">
+            <canvas class="stage__cv" id="stageCv" aria-hidden="true"></canvas>
+            <img class="stage__img sr-only" id="stageImg" alt="">
+            <figcaption class="stage__step" id="stageStep" aria-hidden="true"></figcaption>
+          </figure>
+          <div class="stage__bar">
+            <div class="stage__thumbs" id="stageThumbs"></div>
+          </div>
+        </div>
+        <div class="sheet__info">
+          <p class="sheet__claim" id="sheetClaim" data-manual></p>
+          <div class="sheet__body" id="sheetBody"></div>
+          <p class="sheet__stack" id="sheetStack"></p>
+          <div class="sheet__actions" id="sheetActions"></div>
+        </div>
+      </div>
+      <button class="sheet__next" id="sheetNext" type="button"><span>Projet suivant</span><span class="sheet__next-name" id="sheetNextName"></span></button>
+    </div>
+  </div>
+
+  <!-- Volet de transition « dither » (trame ordonnée de pixels) -->
+  <canvas class="dither" id="dither" aria-hidden="true"></canvas>
+</body>
+</html>
