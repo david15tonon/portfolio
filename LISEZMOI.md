@@ -27,6 +27,34 @@ dessus sans autre changement.
 Les 30 vignettes de `assets/frames/` sont des écrans réels des produits,
 capturés depuis leur adresse en production.
 
+## Suivi
+
+Deux choses distinctes.
+
+**Qui visite, et avec quoi** — Vercel Web Analytics, activé sur le projet et
+appelé par deux balises dans `index.html`. Le tableau de bord (onglet
+*Analytics* du projet) donne le pays, le **système** (Android, iOS, Windows…),
+le **type d'appareil** et le navigateur, sans cookie ni identifiant qui
+survive à la journée. Speed Insights, déjà actif, mesure en plus le temps de
+chargement réellement vécu sur ces appareils.
+
+**Ce qui casse** — `suivi.js`, chargé avant `main.js` et sans `type="module"`,
+pour pouvoir rapporter l'erreur qui empêche justement le site de démarrer. Il
+remonte à Sentry : les erreurs non rattrapées, les promesses rejetées, chaque
+module d'animation qui tombe dans le filet `safe()` de `main.js`, et les deux
+replis volontaires (`gsap-indisponible`, `webgl-absent`). Chaque envoi porte un
+contexte `appareil` : WebGL disponible ou non, définition d'écran, pointeur
+tactile ou souris, mémoire, cœurs, qualité du réseau — de quoi distinguer un
+bug d'un téléphone trop juste.
+
+Le DSN se déclare dans `index.html` :
+
+    <meta name="sentry-dsn" content="https://…@….ingest.sentry.io/…">
+
+Laissé vide, **rien ne sort du navigateur** : les pannes restent en mémoire et
+se lisent dans la console par `pannes()`. L'aperçu en un seul fichier, lui, est
+toujours construit sans aucune de ces balises.
+
 ## Déploiement
 
 Vercel, projet `david-tonon-draft`. Aucune configuration : le dépôt est servi

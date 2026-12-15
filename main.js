@@ -36,6 +36,7 @@ const gsap = await new Promise((res) => {
 if (!gsap) {
   document.documentElement.classList.remove('js');
   $('#loader')?.remove(); document.body.classList.remove('is-loading');
+  window.signalerDegrade?.('gsap-indisponible');
   throw new Error('GSAP indisponible : page affichée sans animation');
 }
 
@@ -1488,7 +1489,7 @@ function initLinks() {
    --------------------------------------------------------- */
 let ribbon = null, work = null, rain = null, intro = null, strips = null;
 let snow = null;
-const safe = (name, fn) => { try { return fn(); } catch (err) { console.warn(`[dt] ${name}`, err); return null; } };
+const safe = (name, fn) => { try { return fn(); } catch (err) { console.warn(`[dt] ${name}`, err); window.signalerPanne?.(name, err); return null; } };
 
 async function boot() {
   safe('name', () => splitChars($('.hero__chars')));
@@ -1523,11 +1524,11 @@ async function boot() {
   const glReady = (async () => {
     try {
       const probe = document.createElement('canvas');
-      if (!(probe.getContext('webgl2') || probe.getContext('webgl'))) return null;
+      if (!(probe.getContext('webgl2') || probe.getContext('webgl'))) { window.signalerDegrade?.('webgl-absent'); return null; }
       const T = await import('three');
       const r = new Ribbon(T, $('#ribbon'));
       await r.build(); return r;
-    } catch (err) { console.warn('[dt] ruban WebGL indisponible, cartes HTML affichées', err); return null; }
+    } catch (err) { console.warn('[dt] ruban WebGL indisponible, cartes HTML affichées', err); window.signalerPanne?.('ruban-webgl', err); return null; }
   })();
 
   // Chargement : polices + première capture de chaque projet

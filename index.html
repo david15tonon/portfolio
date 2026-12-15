@@ -9,6 +9,15 @@
   <meta property="og:title" content="David Tonon — AI Product Engineer">
   <meta property="og:description" content="I turn ideas into useful products. AI product engineering from Cotonou, Benin.">
   <meta property="og:type" content="website">
+  <!-- Suivi des pannes : Sentry si un DSN est déclaré ci-dessous, sinon rien ne sort du navigateur. -->
+  <meta name="sentry-dsn" content="">
+  <script src="suivi.js"></script>
+
+  <!-- Mesure d'audience Vercel : pays, système, appareil, navigateur. Sans cookie, sans identifiant persistant. -->
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <script defer src="/_vercel/speed-insights/script.js"></script>
+
   <link rel="preload" href="assets/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">

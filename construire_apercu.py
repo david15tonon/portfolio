@@ -39,6 +39,15 @@ html = remplacer_une_fois(
     html, '<script type="module" src="main.js"></script>',
     '<script type="module">\n' + js + '\n</script>', 'le script main.js')
 
+# L'aperçu est un fichier local : pas de télémétrie. On retire le suivi des
+# pannes et la mesure d'audience, qui n'auraient de toute façon rien à mesurer.
+SUIVI = (
+    '<!-- Suivi des pannes', '<meta name="sentry-dsn"', '<script src="suivi.js">',
+    '<!-- Mesure d\'audience Vercel', 'window.va = window.va', '/_vercel/insights/',
+    '/_vercel/speed-insights/',
+)
+html = '\n'.join(l for l in html.splitlines() if not any(m in l for m in SUIVI)) + '\n'
+
 # Polices préchargées et captures : des adresses absolues.
 html = html.replace('href="assets/fonts/', 'href="' + BASE + 'assets/fonts/')
 html = html.replace('src="assets/frames/', 'src="' + BASE + 'assets/frames/')
