@@ -154,6 +154,20 @@ const PROJECTS = [
     stack: 'AppImage · Linux · Build tooling',
     cta: 'Voir la contribution sur GitHub',
   },
+  {
+    id: 'expobooster', name: 'Exponentiel Booster', kind: 'Produit SaaS · Paiement et services SMM', year: '2026', frames: 4, open: true,
+    live: 'https://expobooster.vercel.app', addr: 'expobooster.vercel.app', source: null,
+    claim: 'Acheter sa premi\u00e8re visibilit\u00e9 en francs CFA, aussi simplement qu\u2019un achat en ligne.',
+    body: [
+      'Un cr\u00e9ateur ou un commer\u00e7ant qui d\u00e9bute publie souvent sans \u00eatre vu : sans audience de d\u00e9part, l\u2019algorithme ne relaie rien, et sans relais, il n\u2019y a pas de cr\u00e9dibilit\u00e9.',
+      'Exponentiel Booster vend cette premi\u00e8re visibilit\u00e9 comme un produit. On choisit un r\u00e9seau \u2014 TikTok, Instagram ou Facebook \u2014, un service parmi vingt-deux, puis une quantit\u00e9 : le prix se calcule en francs CFA au fur et \u00e0 mesure, et la commande tient en un lien de compte, un nom et une adresse.',
+      'Derri\u00e8re la page, une passerelle relie le paiement mobile au fournisseur qui ex\u00e9cute la commande : cr\u00e9ation du paiement, v\u00e9rification par webhook, passage de l\u2019ordre, puis suivi de son avancement. C\u2019est l\u00e0 que se joue la fiabilit\u00e9 du produit.',
+      'Le reste du travail tient \u00e0 la confiance : prix affich\u00e9s dans la monnaie des clients, d\u00e9lai annonc\u00e9 de 24 \u00e0 48 heures, et conditions pos\u00e9es avant la commande plut\u00f4t qu\u2019apr\u00e8s.',
+    ],
+    stack: 'FastAPI \u00b7 Vercel \u00b7 Moneroo \u00b7 API fournisseur SMM \u00b7 Tailwind',
+    details: '22 services command\u00e9s en francs CFA, livr\u00e9s en 24 \u00e0 48 heures.',
+    cta: 'Ouvrir Exponentiel Booster',
+  },
 ];
 // Ordre affiché : l'inverse du brouillon, du plus récent au plus ancien.
 PROJECTS.reverse();

@@ -6,6 +6,11 @@ Page unique, sans étape de compilation. `index.html`, `styles.css`, `main.js`
 et `assets/` à la racine ; `apercu.html` est la même page en un seul fichier,
 à ouvrir directement dans un navigateur.
 
+`apercu.html` est reconstruit par `python3 construire_apercu.py` : le script
+inline la feuille de style et le script, et réécrit les chemins d'assets vers
+le brouillon en ligne. À relancer après toute modification de la page, sinon
+l'aperçu dérive.
+
 ## Polices
 
 Celles d'iconlabs.studio, servies en local depuis `assets/fonts/` :
@@ -19,7 +24,7 @@ dessus sans autre changement.
 
 ## Captures
 
-Les 26 vignettes de `assets/frames/` sont des écrans réels des produits,
+Les 30 vignettes de `assets/frames/` sont des écrans réels des produits,
 capturés depuis leur adresse en production.
 
 ## Déploiement
