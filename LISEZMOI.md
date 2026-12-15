@@ -47,6 +47,14 @@ contexte `appareil` : WebGL disponible ou non, définition d'écran, pointeur
 tactile ou souris, mémoire, cœurs, qualité du réseau — de quoi distinguer un
 bug d'un téléphone trop juste.
 
+**Ce que ça coûte : rien.** Web Analytics sur Hobby, c'est 50 000 événements
+par mois inclus, et un compte Hobby ne *peut pas* acheter d'événements
+supplémentaires : au-delà, la collecte se met en pause jusqu'au cycle suivant.
+Speed Insights est gratuit sur tous les plans, 10 000 événements sur 30 jours
+glissants, même logique de pause. Sentry, plan Developer : 5 000 erreurs par
+mois, 30 jours d'historique, un seul utilisateur ; le dépassement n'est
+facturé que si le paiement à l'usage a été activé, ce qui demande une carte.
+
 Le DSN se déclare dans `index.html` :
 
     <meta name="sentry-dsn" content="https://…@….ingest.sentry.io/…">
